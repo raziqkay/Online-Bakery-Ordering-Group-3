@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tracking Order | Sugar Bloom Bakery</title>
+  <link rel="stylesheet" href="sugarbloom.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="wrap">
+      <a href="index.html" class="logo"><img src="images/logo.png" alt="" class="ic logo-ic"> Sugar Bloom</a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><img src="images/menu.png" alt="Menu" class="ic"></button>
+      <nav>
+        <div class="links">
+          <a href="index.html">Home</a>
+          <a href="products.html">Menu</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="about.html">About Us</a>
+          <a href="account.html">Login</a>
+        </div>
+        <div class="right">
+          <a href="cart.html"><img src="images/cart.png" alt="" class="ic"> Cart (<span id="cartCount">0</span>)</a>
+          <a href="products.html" class="btn">ORDER NOW</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">Tracking Order</p>
+    <h1>Follow your order</h1>
+    <p>See how far your bakes have come.</p>
+  </section>
+
+  <main class="wrap">
+    <section class="panel center">
+      <p>Order number: <strong id="orderNo"></strong></p>
+      <ol class="tracker">
+        <li><img src="images/placed.png" alt="" class="icon"><span class="dot"></span><span>Order placed</span></li>
+        <li><img src="images/confirmed.png" alt="" class="icon"><span class="dot"></span><span>Order confirmed</span></li>
+        <li><img src="images/processed.png" alt="" class="icon"><span class="dot"></span><span>Order processed</span></li>
+        <li><img src="images/ready.png" alt="" class="icon"><span class="dot"></span><span>Order’s ready</span></li>
+        </ol>
+      <p id="statusText" role="status"></p>
+      <h2>Thank you for your order!</h2>
+      <div class="actions">
+        <a href="index.html" class="btn">Home</a>
+        <button type="button" class="btn outline" id="backBtn">Back</button>
+      </div>
+      <button type="button" class="demo" id="nextBtn">Demo: next status</button>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="brand">Sugar Bloom</p>
+      <p>Freshly baked happiness, made with love.</p>
+      <div class="social">
+        <a href="#"><img src="images/facebook.png" alt="Facebook" class="social-ic"></a>
+        <a href="#"><img src="images/instagram.png" alt="Instagram" class="social-ic"></a>
+        <a href="#"><img src="images/youtube.png" alt="YouTube" class="social-ic"></a>
+      </div>
+      <p class="copy">Copyright © 2026 Sugar Bloom Bakery | All Rights Reserved</p>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

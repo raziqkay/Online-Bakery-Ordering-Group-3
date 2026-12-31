@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Sugar Bloom Bakery</title>
+  <link rel="stylesheet" href="sugarbloom.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="wrap">
+      <a href="index.html" class="logo"><img src="images/logo.png" alt="" class="ic logo-ic"> Sugar Bloom</a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><img src="images/menu.png" alt="Menu" class="ic"></button>
+      <nav>
+        <div class="links">
+          <a href="index.html">Home</a>
+          <a href="products.html">Menu</a>
+          <a href="contact.html" class="active">Contact Us</a>
+          <a href="about.html">About Us</a>
+          <a href="account.html">Login</a>
+        </div>
+        <div class="right">
+          <a href="cart.html"><img src="images/cart.png" alt="" class="ic"> Cart (<span id="cartCount">0</span>)</a>
+          <a href="products.html" class="btn">ORDER NOW</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">Contact Us</p>
+    <h1>We’d love to hear from you</h1>
+    <p>Questions about an order or a custom cake? Send us a message.</p>
+  </section>
+
+  <main class="wrap">
+    <div class="two-col">
+      <section>
+        <p class="eyebrow">Reach us</p>
+        <h2>Visit or message us</h2>
+        <div class="info-grid">
+          <div class="info"><img src="images/phone.png" alt="" class="ic card-ic"><h3>Phone</h3><p>09-000 0000</p></div>
+          <div class="info"><img src="images/whatsapp.png" alt="" class="ic card-ic"><h3>WhatsApp</h3><p>010-000 0000</p></div>
+          <div class="info"><img src="images/email.png" alt="" class="ic card-ic"><h3>Email</h3><p>hello@sugarbloom.example</p></div>
+          <div class="info"><img src="images/store.png" alt="" class="ic card-ic"><h3>Our store</h3><p>Kuala Terengganu</p></div>
+          </div>
+        <iframe class="map" title="Store location map" loading="lazy" src="https://www.google.com/maps?q=Kuala+Terengganu&output=embed"></iframe>
+      </section>
+
+      <form id="contactForm" class="panel" novalidate>
+        <h2>Get in touch</h2>
+        <label for="name">Name</label>
+        <input type="text" id="name">
+        <small></small>
+        <label for="email">Email</label>
+        <input type="email" id="email">
+        <small></small>
+        <label for="subject">Subject</label>
+        <input type="text" id="subject">
+        <small></small>
+        <label for="message">Message</label>
+        <textarea id="message" rows="5"></textarea>
+        <small></small>
+        <button type="submit" class="btn">Send</button>
+        <p id="formStatus" role="status"></p>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="brand">Sugar Bloom</p>
+      <p>Freshly baked happiness, made with love.</p>
+      <div class="social">
+        <a href="#"><img src="images/facebook.png" alt="Facebook" class="social-ic"></a>
+        <a href="#"><img src="images/instagram.png" alt="Instagram" class="social-ic"></a>
+        <a href="#"><img src="images/youtube.png" alt="YouTube" class="social-ic"></a>
+      </div>
+      <p class="copy">Copyright © 2026 Sugar Bloom Bakery | All Rights Reserved</p>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
