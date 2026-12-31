@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart | Sugar Bloom Bakery</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+
+            <!-- Logo -->
+            <a class="navbar-brand" href="home.html">
+                🌸SUGAR BLOOM
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="product.html">Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="account.html">Login</a>
+                    </li>
+                </ul>
+
+                <!-- Cart and Order Button -->
+                <div class="d-flex align-items-center gap-3">
+                    <a href="cart.html" class="cart-link fw-bold">
+                        🛒 Cart (<span id="cartCount">0</span>)
+                    </a>
+                    <a href="product.html" class="btn order-btn">
+                        ORDER NOW
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- CART SECTION -->
+    <section class="cart-section py-5">
+        <div class="container">
+            <h1 class="cart-page-title mb-4">CART</h1>
+
+            <div class="row g-4 align-items-start">
+
+                <!-- LEFT: SELECTED ITEMS -->
+                <div class="col-lg-8">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                        <h2 class="cart-subtitle mb-0">Your Selected Item</h2>
+                        <button type="button" id="clearCartBtn" class="btn btn-sm cart-clear-btn">
+                            Clear Cart
+                        </button>
+                    </div>
+
+                    <div id="cartItemsContainer" class="cart-items-list"></div>
+
+                    <div id="cartEmptyBox" class="cart-empty-box text-center" style="display: none;">
+                        <p class="mb-3">Your cart is currently empty.</p>
+                        <a href="product.html" class="btn detail-btn-primary">BROWSE MENU</a>
+                    </div>
+                </div>
+
+                <!-- RIGHT: ORDER SUMMARY -->
+                <div class="col-lg-4">
+                    <div class="order-summary-card">
+                        <h2 class="order-summary-title">Order Summary</h2>
+
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <strong id="cartSubtotal">RM 0.00</strong>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>SST (6%)</span>
+                            <strong id="cartSst">RM 0.00</strong>
+                        </div>
+
+                        <hr class="summary-divider">
+
+                        <div class="summary-row summary-total">
+                            <span>Total</span>
+                            <strong id="cartTotal">RM 0.00</strong>
+                        </div>
+
+                        <button type="button" id="checkoutBtn" class="btn cart-checkout-btn w-100 mt-4">
+                            Checkout
+                        </button>
+
+                        <p id="checkoutStatus" class="cart-checkout-status mt-3 mb-0" aria-live="polite"></p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <h3>SUGAR BLOOM</h3>
+
+            <p class="footer-tagline">
+                Freshly baked happiness, made with love.
+            </p>
+
+            <div class="social-icons">
+                <a href="https://www.facebook.com/" aria-label="Facebook">
+                    <i class="bi bi-facebook"></i>
+                </a>
+                <a href="https://www.instagram.com/" aria-label="Instagram">
+                    <i class="bi bi-instagram"></i>
+                </a>
+                <a href="https://www.youtube.com/" aria-label="YouTube">
+                    <i class="bi bi-youtube"></i>
+                </a>
+            </div>
+
+            <hr>
+
+            <p class="copyright">
+                Copyright &copy;
+                <span id="year"></span>
+                Sugar Bloom Bakery | All Rights Reserved
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

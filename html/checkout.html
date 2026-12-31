@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Sugar Bloom Bakery</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+
+            <!-- Logo -->
+            <a class="navbar-brand" href="home.html">
+                🌸SUGAR BLOOM
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="product.html">Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="account.html">Login</a>
+                    </li>
+                </ul>
+
+                <!-- Cart and Order Button -->
+                <div class="d-flex align-items-center gap-3">
+                    <a href="cart.html" class="cart-link">
+                        🛒 Cart (<span id="cartCount">0</span>)
+                    </a>
+                    <a href="product.html" class="btn order-btn">
+                        ORDER NOW
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- CHECKOUT SECTION -->
+    <section class="checkout-section py-5">
+        <div class="container">
+            <h1 class="checkout-page-title mb-4">CHECKOUT</h1>
+
+            <form id="checkoutForm">
+                <div class="row g-4 align-items-start">
+
+                    <!-- LEFT COLUMN: Order Summary, Voucher & Payment Methods -->
+                    <div class="col-lg-7">
+                        <h2 class="checkout-subtitle mb-3">Order Summary</h2>
+
+                        <!-- Order Summary Items -->
+                        <div id="checkoutItemsContainer" class="checkout-items-box mb-4"></div>
+
+                        <div id="checkoutEmptyBox" class="cart-empty-box text-center mb-4" style="display: none;">
+                            <p class="mb-3">No items in your cart to checkout.</p>
+                            <a href="product.html" class="btn detail-btn-primary">BROWSE MENU</a>
+                        </div>
+
+                        <!-- Voucher & Payment Methods Box -->
+                        <div class="checkout-options-box">
+                            <div class="mb-4">
+                                <label for="voucherSelect" class="form-label checkout-label">
+                                    Apply Voucher Or Code
+                                </label>
+                                <select id="voucherSelect" class="form-select checkout-select mb-3">
+                                    <option value="0" selected>Get your discount</option>
+                                    <option value="0.10">BLOOM10 (10% Off)</option>
+                                    <option value="0.15">SUGAR15 (15% Off)</option>
+                                    <option value="5">RM5OFF (RM 5.00 Off)</option>
+                                </select>
+                                <hr class="checkout-divider">
+                            </div>
+
+                            <div>
+                                <div class="checkout-label mb-3">Payment Methods</div>
+
+                                <label class="payment-option-row" for="payCard">
+                                    <span>Credit/Debit Card</span>
+                                    <input class="form-check-input payment-radio"
+                                        type="radio"
+                                        name="paymentMethod"
+                                        id="payCard"
+                                        value="Credit/Debit Card"
+                                        checked>
+                                </label>
+
+                                <label class="payment-option-row" for="payBanking">
+                                    <span>Online Banking</span>
+                                    <input class="form-check-input payment-radio"
+                                        type="radio"
+                                        name="paymentMethod"
+                                        id="payBanking"
+                                        value="Online Banking">
+                                </label>
+
+                                <label class="payment-option-row mb-0" for="payEwallet">
+                                    <span>eWallet</span>
+                                    <input class="form-check-input payment-radio"
+                                        type="radio"
+                                        name="paymentMethod"
+                                        id="payEwallet"
+                                        value="eWallet">
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN: Payment Details -->
+                    <div class="col-lg-5">
+                        <div class="payment-details-card">
+                            <h2 class="payment-details-title">Payment Details</h2>
+
+                            <div class="summary-row">
+                                <span>Subtotal</span>
+                                <strong id="checkoutSubtotal">RM 0.00</strong>
+                            </div>
+
+                            <div class="summary-row" id="checkoutDiscountRow" style="display: none;">
+                                <span>Discount</span>
+                                <strong id="checkoutDiscount">-RM 0.00</strong>
+                            </div>
+
+                            <div class="summary-row">
+                                <span>SST (6%)</span>
+                                <strong id="checkoutSst">RM 0.00</strong>
+                            </div>
+
+                            <hr class="summary-divider">
+
+                            <div class="summary-row summary-total">
+                                <span>Total</span>
+                                <strong id="checkoutTotal">RM 0.00</strong>
+                            </div>
+
+                            <button type="submit" id="placeOrderBtn" class="btn cart-checkout-btn w-100 mt-4">
+                                Place Order
+                            </button>
+
+                            <p id="placeOrderStatus" class="cart-checkout-status mt-3 mb-0" aria-live="polite"></p>
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <h3>SUGAR BLOOM</h3>
+
+            <p class="footer-tagline">
+                Freshly baked happiness, made with love.
+            </p>
+
+            <div class="social-icons">
+                <a href="https://www.facebook.com/" aria-label="Facebook">
+                    <i class="bi bi-facebook"></i>
+                </a>
+                <a href="https://www.instagram.com/" aria-label="Instagram">
+                    <i class="bi bi-instagram"></i>
+                </a>
+                <a href="https://www.youtube.com/" aria-label="YouTube">
+                    <i class="bi bi-youtube"></i>
+                </a>
+            </div>
+
+            <hr>
+
+            <p class="copyright">
+                Copyright &copy;
+                <span id="year"></span>
+                Sugar Bloom Bakery | All Rights Reserved
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
